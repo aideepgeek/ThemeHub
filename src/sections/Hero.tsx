@@ -3,9 +3,9 @@ import { Button } from '@/components/ui/button';
 
 export function Hero() {
   const stats = [
-    { value: '60+', label: 'Free Themes', icon: Sparkles },
+    { value: '75+', label: 'Free Themes', icon: Sparkles },
     { value: '50K+', label: 'GitHub Stars', icon: Star },
-    { value: '3', label: 'Platforms', icon: Zap },
+    { value: '4', label: 'Platforms', icon: Zap },
   ];
 
   return (
@@ -76,9 +76,13 @@ export function Hero() {
           <a href="#themes" className="text-pink-600 hover:text-pink-700 font-medium underline underline-offset-4 decoration-pink-300 hover:decoration-pink-500 transition-all">
             Hugo
           </a>
+          ,{' '}
+          <a href="#themes" className="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-4 decoration-teal-300 hover:decoration-teal-500 transition-all">
+            Hexo
+          </a>
           , and{' '}
-          <a href="#themes" className="text-amber-600 hover:text-amber-700 font-medium underline underline-offset-4 decoration-amber-300 hover:decoration-amber-500 transition-all">
-            Octopress
+          <a href="#themes" className="text-orange-600 hover:text-orange-700 font-medium underline underline-offset-4 decoration-orange-300 hover:decoration-orange-500 transition-all">
+            Astro
           </a>
           . Filter by platform, sort by stars, and find your perfect site design.
         </p>

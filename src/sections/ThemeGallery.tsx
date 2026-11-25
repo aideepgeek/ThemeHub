@@ -29,7 +29,8 @@ export function ThemeGallery() {
     { value: 'all', label: 'All Platforms', count: themes.length },
     { value: 'jekyll', label: 'Jekyll', count: themes.filter(t => t.platform === 'jekyll').length },
     { value: 'hugo', label: 'Hugo', count: themes.filter(t => t.platform === 'hugo').length },
-    { value: 'octopress', label: 'Octopress', count: themes.filter(t => t.platform === 'octopress').length },
+    { value: 'hexo', label: 'Hexo', count: themes.filter(t => t.platform === 'hexo').length },
+    { value: 'astro', label: 'Astro', count: themes.filter(t => t.platform === 'astro').length },
   ];
 
   const filteredThemes = useMemo(() => {

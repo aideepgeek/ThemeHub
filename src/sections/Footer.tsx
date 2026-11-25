@@ -7,12 +7,15 @@ export function Footer() {
     platforms: [
       { label: 'Jekyll Themes', href: '#themes' },
       { label: 'Hugo Themes', href: '#themes' },
-      { label: 'Octopress Themes', href: '#themes' },
+      { label: 'Hexo Themes', href: '#themes' },
+      { label: 'Astro Themes', href: '#themes' },
     ],
     resources: [
       { label: 'GitHub Pages', href: 'https://pages.github.com', external: true },
       { label: 'Jekyll Docs', href: 'https://jekyllrb.com', external: true },
       { label: 'Hugo Docs', href: 'https://gohugo.io', external: true },
+      { label: 'Hexo Docs', href: 'https://hexo.io', external: true },
+      { label: 'Astro Docs', href: 'https://astro.build', external: true },
     ],
     about: [
       { label: 'Features', href: '#features' },
