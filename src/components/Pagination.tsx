@@ -47,14 +47,14 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         {getPageNumbers().map((page, index) => (
           <div key={index}>
             {page === '...' ? (
-              <span className="px-3 py-2 text-slate-400">...</span>
+              <span className="px-3 py-2 text-slate-400 dark:text-slate-500">...</span>
             ) : (
               <button
                 onClick={() => onPageChange(page as number)}
                 className={`w-10 h-10 rounded-lg text-sm font-medium transition-all ${
                   currentPage === page
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'
                 }`}
               >
                 {page}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Heart, Sparkles, ExternalLink } from 'lucide-react';
 
 export function Footer() {
@@ -20,7 +21,7 @@ export function Footer() {
     about: [
       { label: 'Features', href: '#features' },
       { label: 'About Us', href: '#about' },
-      { label: 'Submit Theme', href: 'https://github.com/aideepgeek/ThemeHub/issues/new', external: true },
+      { label: 'Submit Theme', href: '/submit', external: false },
     ],
   };
 
@@ -38,7 +39,7 @@ export function Footer() {
                 ThemeHub
               </span>
             </a>
-            <p className="text-slate-400 mb-6 max-w-sm leading-relaxed">
+            <p className="text-slate-400 dark:text-slate-500 mb-6 max-w-sm leading-relaxed">
               Discover the best free themes for GitHub Pages. 
               Curated, categorized, and ready to help you build 
               beautiful static sites.
@@ -79,7 +80,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-slate-400 hover:text-white transition-colors"
+                    className="text-slate-400 dark:text-slate-500 hover:text-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -98,7 +99,7 @@ export function Footer() {
                     href={link.href}
                     target={link.external ? '_blank' : undefined}
                     rel={link.external ? 'noopener noreferrer' : undefined}
-                    className="text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1"
+                    className="text-slate-400 dark:text-slate-500 hover:text-white transition-colors inline-flex items-center gap-1"
                   >
                     {link.label}
                     {link.external && <ExternalLink className="w-3 h-3" />}
@@ -114,15 +115,24 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.about.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.external ? '_blank' : undefined}
-                    rel={link.external ? 'noopener noreferrer' : undefined}
-                    className="text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1"
-                  >
-                    {link.label}
-                    {link.external && <ExternalLink className="w-3 h-3" />}
-                  </a>
+                  {link.href.startsWith('/') && !link.external ? (
+                    <Link
+                      to={link.href}
+                      className="text-slate-400 dark:text-slate-500 hover:text-white transition-colors inline-flex items-center gap-1"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      className="text-slate-400 dark:text-slate-500 hover:text-white transition-colors inline-flex items-center gap-1"
+                    >
+                      {link.label}
+                      {link.external && <ExternalLink className="w-3 h-3" />}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -131,10 +141,10 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             © {currentYear} ThemeHub. All rights reserved.
           </p>
-          <p className="text-sm text-slate-500 flex items-center gap-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
             Made with <Heart className="w-4 h-4 text-red-500 fill-current" /> for the GitHub Pages community
           </p>
         </div>

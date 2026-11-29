@@ -3,13 +3,13 @@ import { Button } from '@/components/ui/button';
 
 export function Hero() {
   const stats = [
-    { value: '75+', label: 'Free Themes', icon: Sparkles },
+    { value: '90+', label: 'Free Themes', icon: Sparkles },
     { value: '50K+', label: 'GitHub Stars', icon: Star },
     { value: '4', label: 'Platforms', icon: Zap },
   ];
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-slate-50 dark:from-slate-950 via-white dark:via-slate-900 to-slate-50 dark:to-slate-950">
       {/* Background Decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Gradient Orbs */}
@@ -37,7 +37,7 @@ export function Hero() {
         </div>
 
         {/* Main Heading */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 tracking-tight mb-6">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-6">
           Discover Free Themes for{' '}
           <span className="relative inline-block">
             <span className="relative z-10 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
@@ -67,7 +67,7 @@ export function Hero() {
         </h1>
 
         {/* Subtitle */}
-        <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
           Browse the best hand-picked themes for{' '}
           <a href="#themes" className="text-indigo-600 hover:text-indigo-700 font-medium underline underline-offset-4 decoration-indigo-300 hover:decoration-indigo-500 transition-all">
             Jekyll
@@ -114,14 +114,14 @@ export function Hero() {
         <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
           {stats.map((stat) => (
             <div key={stat.label} className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-sm">
                 <stat.icon className="w-5 h-5 text-indigo-600" />
               </div>
               <div className="text-left">
-                <div className="text-xl sm:text-2xl font-bold text-slate-900">
+                <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
                   {stat.value}
                 </div>
-                <div className="text-sm text-slate-500">{stat.label}</div>
+                <div className="text-sm text-slate-500 dark:text-slate-400">{stat.label}</div>
               </div>
             </div>
           ))}
@@ -129,7 +129,7 @@ export function Hero() {
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-          <a href="#themes" className="flex flex-col items-center gap-2 text-slate-400 hover:text-slate-600 transition-colors">
+          <a href="#themes" className="flex flex-col items-center gap-2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:text-slate-300 transition-colors">
             <span className="text-xs font-medium">Scroll to explore</span>
             <ArrowDown className="w-4 h-4" />
           </a>
