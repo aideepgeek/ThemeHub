@@ -24,7 +24,7 @@ export function ThemeGallery() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<string>('stars-desc');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const { favorites } = useFavorites();
@@ -36,6 +36,19 @@ export function ThemeGallery() {
     { value: 'hexo', label: 'Hexo', count: themes.filter(t => t.platform === 'hexo').length },
     { value: 'astro', label: 'Astro', count: themes.filter(t => t.platform === 'astro').length },
   ];
+
+  // Tag counts across all themes, and the two tag groups (tagOptions lists
+  // the 10 use-case tags first, then the style tags).
+  const tagCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    tagOptions.forEach((tag) => { counts[tag] = 0; });
+    themes.forEach((theme) =>
+      theme.tags.forEach((tag) => { if (counts[tag] !== undefined) counts[tag]++; })
+    );
+    return counts;
+  }, []);
+  const useCaseTags = tagOptions.slice(0, 10);
+  const styleTags = tagOptions.slice(10);
 
   const filteredThemes = useMemo(() => {
     let result = [...themes];
@@ -140,8 +153,8 @@ export function ThemeGallery() {
             Browse Themes
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-            Discover the perfect theme for your GitHub Pages site. 
-            Filter by platform, sort by popularity, and preview before you choose.
+            Discover the perfect theme for your GitHub Pages site.
+            Filter by platform and tag, sort by popularity, and preview before you choose.
           </p>
         </div>
 
@@ -233,7 +246,8 @@ export function ThemeGallery() {
               <Button
                 variant="outline"
                 size="icon"
-                className={`h-11 w-11 lg:hidden ${showFilters ? 'bg-slate-100 dark:bg-slate-800' : ''}`}
+                title={showFilters ? 'Hide tag filters' : 'Show tag filters'}
+                className={`h-11 w-11 ${showFilters ? 'bg-slate-100 dark:bg-slate-800' : ''}`}
                 onClick={() => setShowFilters(!showFilters)}
               >
                 <SlidersHorizontal className="w-4 h-4" />
@@ -263,27 +277,53 @@ export function ThemeGallery() {
 
           {/* Tag Filters */}
           {showFilters && (
-            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Filter by tags:</span>
+            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Use case:</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {useCaseTags.map((tag) => (
+                    <button
+                      key={tag}
+                      onClick={() => toggleTag(tag)}
+                      aria-pressed={selectedTags.includes(tag)}
+                      className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+                        selectedTags.includes(tag)
+                          ? 'bg-indigo-100 text-indigo-700 border border-indigo-200'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent hover:bg-slate-200 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      {tag}
+                      <span className="ml-1.5 text-xs opacity-60">{tagCounts[tag]}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {tagOptions.map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => toggleTag(tag)}
-                    className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
-                      selectedTags.includes(tag)
-                        ? 'bg-indigo-100 text-indigo-700 border border-indigo-200'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent hover:bg-slate-200 dark:hover:bg-slate-700'
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                ))}
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Style:</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {styleTags.map((tag) => (
+                    <button
+                      key={tag}
+                      onClick={() => toggleTag(tag)}
+                      aria-pressed={selectedTags.includes(tag)}
+                      className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+                        selectedTags.includes(tag)
+                          ? 'bg-indigo-100 text-indigo-700 border border-indigo-200'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent hover:bg-slate-200 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      {tag}
+                      <span className="ml-1.5 text-xs opacity-60">{tagCounts[tag]}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
-                Browse a category page:{' '}
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Pick one or more tags — a theme matches if it has any of them. Or browse a category page:{' '}
                 {tagOptions.map((tag, i) => (
                   <span key={tag}>
                     {i > 0 && ' · '}
