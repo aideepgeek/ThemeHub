@@ -4,7 +4,7 @@ Discover Free Themes for GitHub Pages. Powered by React + TypeScript + Vite.
 
 Browse the best hand-picked themes for Jekyll, Hugo, Hexo, and Astro. Filter by platform, sort by stars, and find your perfect site design.
 
-All 75 themes ship with a verified live preview link — themes without a working preview are removed, not listed.
+All 90 themes ship with a verified live preview link — themes without a working preview are removed, not listed.
 
 ## Getting Started
 
